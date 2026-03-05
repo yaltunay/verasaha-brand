@@ -1,0 +1,25 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts
+dist/
+
+# Secrets (must never be committed)
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.cer
+.env
+.env.*

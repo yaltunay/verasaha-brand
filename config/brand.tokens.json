@@ -1,0 +1,15 @@
+{
+  "css_variables": {
+    "--vs-blue": "#0F6CFF",
+    "--vs-green": "#22C55E",
+    "--vs-dark": "#0A2239",
+    "--vs-slate": "#475569",
+    "--vs-bg": "#F8FAFC",
+    "--vs-grad": "linear-gradient(135deg, var(--vs-blue), var(--vs-green))"
+  },
+  "dark_mode_overrides": {
+    "--vs-bg": "#0B1220",
+    "--vs-dark": "#E6EEF7",
+    "--vs-slate": "#9FB1C4"
+  }
+}

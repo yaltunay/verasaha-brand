@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M256 72 L396 152 L396 360 L256 440 L116 360 L116 152 Z"
+        stroke="#0A2239" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M256 168 L326 208 L326 304 L256 344 L186 304 L186 208 Z"
+        stroke="#0A2239" stroke-width="22" stroke-linejoin="round"/>
+  <g stroke="#0A2239" stroke-width="20" stroke-linecap="round">
+    <line x1="256" y1="168" x2="256" y2="132"/>
+    <line x1="326" y1="208" x2="364" y2="186"/>
+    <line x1="326" y1="304" x2="364" y2="326"/>
+    <line x1="256" y1="344" x2="256" y2="380"/>
+    <line x1="186" y1="304" x2="148" y2="326"/>
+    <line x1="186" y1="208" x2="148" y2="186"/>
+  </g>
+  <g fill="#0A2239">
+    <circle cx="256" cy="72" r="20"/>
+    <circle cx="396" cy="152" r="20"/>
+    <circle cx="396" cy="360" r="20"/>
+    <circle cx="256" cy="440" r="20"/>
+    <circle cx="116" cy="360" r="20"/>
+    <circle cx="116" cy="152" r="20"/>
+  </g>
+  <circle cx="256" cy="256" r="22" fill="#0A2239"/>
+</svg>

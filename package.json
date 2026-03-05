@@ -1,0 +1,22 @@
+{
+  "name": "@verasaha/brand",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Verasaha official brand assets and build/sync tooling.",
+  "scripts": {
+    "verify": "node scripts/verify-no-secrets.js",
+    "build:meta": "node scripts/write-brand-meta.js",
+    "build:icons": "node scripts/build-icons.js",
+    "build:web": "node scripts/build-web-assets.js",
+    "sync": "node scripts/sync-brand.js",
+    "sync:next": "node scripts/sync-nextjs.js",
+    "sync:angular": "node scripts/sync-angular.js",
+    "sync:flutter": "node scripts/sync-flutter.js",
+    "package:release": "node scripts/package-release.js"
+  },
+  "devDependencies": {
+    "archiver": "^5.3.2",
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.33.5"
+  }
+}

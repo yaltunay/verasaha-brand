@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Wordmark only: vera + saha + .com -->
+  <text x="40" y="190" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="132" font-weight="800" fill="#0A2239">vera</text>
+  <text x="292" y="190" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="132" font-weight="800" fill="#22C55E">saha</text>
+  <text x="548" y="190" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="88" font-weight="600" fill="#475569">.com</text>
+</svg>
+

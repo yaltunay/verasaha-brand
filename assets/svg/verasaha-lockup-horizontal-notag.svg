@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1400" height="400" viewBox="0 0 1400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vsGrad" x1="40" y1="40" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F6CFF"/>
+      <stop offset="1" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="vsGrad2" x1="320" y1="40" x2="40" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#0F6CFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon -->
+  <g transform="translate(40,40) scale(0.625)">
+    <path d="M256 72 L396 152 L396 360 L256 440 L116 360 L116 152 Z"
+          stroke="url(#vsGrad)" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M256 168 L326 208 L326 304 L256 344 L186 304 L186 208 Z"
+          stroke="url(#vsGrad2)" stroke-width="18" stroke-linejoin="round"/>
+    <g stroke="url(#vsGrad)" stroke-width="16" stroke-linecap="round">
+      <line x1="256" y1="168" x2="256" y2="132"/>
+      <line x1="326" y1="208" x2="364" y2="186"/>
+      <line x1="326" y1="304" x2="364" y2="326"/>
+      <line x1="256" y1="344" x2="256" y2="380"/>
+      <line x1="186" y1="304" x2="148" y2="326"/>
+      <line x1="186" y1="208" x2="148" y2="186"/>
+    </g>
+    <g fill="url(#vsGrad)">
+      <circle cx="256" cy="72" r="16"/>
+      <circle cx="396" cy="152" r="16"/>
+      <circle cx="396" cy="360" r="16"/>
+      <circle cx="256" cy="440" r="16"/>
+      <circle cx="116" cy="360" r="16"/>
+      <circle cx="116" cy="152" r="16"/>
+    </g>
+    <circle cx="256" cy="256" r="18" fill="url(#vsGrad2)"/>
+  </g>
+
+  <!-- Wordmark (no tagline) -->
+  <text x="380" y="200" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="132" font-weight="800" fill="#0A2239">vera</text>
+  <text x="632" y="200" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="132" font-weight="800" fill="#22C55E">saha</text>
+  <text x="888" y="200" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="88" font-weight="600" fill="#475569">.com</text>
+</svg>
+
