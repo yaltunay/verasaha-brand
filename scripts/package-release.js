@@ -40,6 +40,7 @@ async function createZip() {
     const includeGlobs = [
       "assets/**",
       "config/**",
+      "exports/**",
       "examples/**",
       "scripts/**",
       "site.webmanifest",
@@ -81,6 +82,8 @@ async function createZip() {
 }
 
 async function main() {
+  runStep("build:tokens", "npm run build:tokens");
+  runStep("verify:tokens", "npm run verify:tokens");
   runStep("build:meta", "npm run build:meta");
   runStep("verify", "npm run verify");
   runStep("build:icons", "npm run build:icons");

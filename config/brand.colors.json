@@ -1,4 +1,6 @@
 {
+  "_deprecated": "Merged into config/design-tokens.json ref.palette. Kept for backward reference only.",
+  "source": "config/design-tokens.json",
   "primary_blue": "#0F6CFF",
   "primary_green": "#22C55E",
   "dark_blue": "#0A2239",

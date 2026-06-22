@@ -1,4 +1,6 @@
 {
+  "_deprecated": "Use config/design-tokens.json as the authoritative token source. This file is kept for backward reference only.",
+  "source": "config/design-tokens.json",
   "css_variables": {
     "--vs-blue": "#0F6CFF",
     "--vs-green": "#22C55E",

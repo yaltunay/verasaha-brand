@@ -5,6 +5,8 @@
   "description": "Verasaha official brand assets and build/sync tooling.",
   "scripts": {
     "verify": "node scripts/verify-no-secrets.js",
+    "build:tokens": "node scripts/generate-tokens.js",
+    "verify:tokens": "node scripts/verify-tokens.js",
     "build:meta": "node scripts/write-brand-meta.js",
     "build:icons": "node scripts/build-icons.js",
     "build:web": "node scripts/build-web-assets.js",

@@ -1,14 +1,168 @@
-:root {
-  --vs-blue: #0F6CFF;
-  --vs-green: #22C55E;
-  --vs-dark: #0A2239;
-  --vs-slate: #475569;
+/*
+ * GENERATED FILE — DO NOT EDIT MANUALLY
+ * Source: config/design-tokens.json
+ * Regenerate: npm run build:tokens
+ */
+
+:root,
+[data-theme="light"] {
+/* Light theme */
+  --vs-sys-color-error: #B91C1C;
+  --vs-sys-color-error-container: #FEE2E2;
+  --vs-sys-color-info: #0369A1;
+  --vs-sys-color-info-container: #E0F2FE;
+  --vs-sys-color-on-error: #FFFFFF;
+  --vs-sys-color-on-error-container: #7F1D1D;
+  --vs-sys-color-on-info: #FFFFFF;
+  --vs-sys-color-on-info-container: #075985;
+  --vs-sys-color-on-primary: #FFFFFF;
+  --vs-sys-color-on-primary-container: #001D66;
+  --vs-sys-color-on-secondary: #FFFFFF;
+  --vs-sys-color-on-secondary-container: #14532D;
+  --vs-sys-color-on-success: #FFFFFF;
+  --vs-sys-color-on-success-container: #14532D;
+  --vs-sys-color-on-surface: #0A2239;
+  --vs-sys-color-on-surface-variant: #475569;
+  --vs-sys-color-on-warning: #FFFFFF;
+  --vs-sys-color-on-warning-container: #92400E;
+  --vs-sys-color-outline: #CBD5E1;
+  --vs-sys-color-outline-variant: #E2E8F0;
+  --vs-sys-color-primary: #0F6CFF;
+  --vs-sys-color-primary-container: #D6E4FF;
+  --vs-sys-color-secondary: #22C55E;
+  --vs-sys-color-secondary-container: #DCFCE7;
+  --vs-sys-color-success: #166534;
+  --vs-sys-color-success-container: #DCFCE7;
+  --vs-sys-color-surface: #F8FAFC;
+  --vs-sys-color-surface-container: #F1F5F9;
+  --vs-sys-color-surface-container-high: #E2E8F0;
+  --vs-sys-color-surface-container-lowest: #FFFFFF;
+  --vs-sys-color-warning: #B45309;
+  --vs-sys-color-warning-container: #FEF3C7;
+
   --vs-bg: #F8FAFC;
+  --vs-blue: #0F6CFF;
+  --vs-dark: #0A2239;
   --vs-grad: linear-gradient(135deg, var(--vs-blue), var(--vs-green));
+  --vs-green: #22C55E;
+  --vs-slate: #475569;
+
+  --vs-sys-shape-corner-extra-large: 28px;
+  --vs-sys-shape-corner-extra-small: 4px;
+  --vs-sys-shape-corner-full: 9999px;
+  --vs-sys-shape-corner-large: 16px;
+  --vs-sys-shape-corner-medium: 12px;
+  --vs-sys-shape-corner-none: 0;
+  --vs-sys-shape-corner-small: 8px;
+
+  --vs-sys-space-0: 0;
+  --vs-sys-space-1: 4px;
+  --vs-sys-space-2: 8px;
+  --vs-sys-space-3: 12px;
+  --vs-sys-space-4: 16px;
+  --vs-sys-space-5: 20px;
+  --vs-sys-space-6: 24px;
+  --vs-sys-space-8: 32px;
+  --vs-sys-space-10: 40px;
+  --vs-sys-space-12: 48px;
+  --vs-sys-space-16: 64px;
+
+  --vs-sys-type-font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --vs-sys-type-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+  --vs-sys-type-font-size-body-large: 16px;
+  --vs-sys-type-font-size-body-medium: 14px;
+  --vs-sys-type-font-size-body-small: 12px;
+  --vs-sys-type-font-size-display-small: 36px;
+  --vs-sys-type-font-size-headline-medium: 28px;
+  --vs-sys-type-font-size-label-large: 14px;
+  --vs-sys-type-font-size-label-medium: 12px;
+  --vs-sys-type-font-size-label-small: 11px;
+  --vs-sys-type-font-size-title-large: 22px;
+  --vs-sys-type-font-size-title-medium: 16px;
+  --vs-sys-type-font-weight-bold: 700;
+  --vs-sys-type-font-weight-medium: 500;
+  --vs-sys-type-font-weight-regular: 400;
+  --vs-sys-type-font-weight-semibold: 600;
+  --vs-sys-type-line-height-body-medium: 20px;
 }
 
 [data-theme="dark"] {
+/* Dark theme */
+  --vs-sys-color-error: #F87171;
+  --vs-sys-color-error-container: #991B1B;
+  --vs-sys-color-info: #38BDF8;
+  --vs-sys-color-info-container: #0369A1;
+  --vs-sys-color-on-error: #7F1D1D;
+  --vs-sys-color-on-error-container: #FEE2E2;
+  --vs-sys-color-on-info: #075985;
+  --vs-sys-color-on-info-container: #E0F2FE;
+  --vs-sys-color-on-primary: #002B73;
+  --vs-sys-color-on-primary-container: #D6E4FF;
+  --vs-sys-color-on-secondary: #14532D;
+  --vs-sys-color-on-secondary-container: #DCFCE7;
+  --vs-sys-color-on-success: #14532D;
+  --vs-sys-color-on-success-container: #DCFCE7;
+  --vs-sys-color-on-surface: #E6EEF7;
+  --vs-sys-color-on-surface-variant: #9FB1C4;
+  --vs-sys-color-on-warning: #92400E;
+  --vs-sys-color-on-warning-container: #FEF3C7;
+  --vs-sys-color-outline: #374151;
+  --vs-sys-color-outline-variant: #1F2937;
+  --vs-sys-color-primary: #6BA3FF;
+  --vs-sys-color-primary-container: #004494;
+  --vs-sys-color-secondary: #4ADE80;
+  --vs-sys-color-secondary-container: #166534;
+  --vs-sys-color-success: #4ADE80;
+  --vs-sys-color-success-container: #166534;
+  --vs-sys-color-surface: #0B1220;
+  --vs-sys-color-surface-container: #111827;
+  --vs-sys-color-surface-container-high: #1F2937;
+  --vs-sys-color-surface-container-lowest: #0B1220;
+  --vs-sys-color-warning: #FBBF24;
+  --vs-sys-color-warning-container: #B45309;
+
   --vs-bg: #0B1220;
+  --vs-blue: #6BA3FF;
   --vs-dark: #E6EEF7;
+  --vs-grad: linear-gradient(135deg, var(--vs-blue), var(--vs-green));
+  --vs-green: #4ADE80;
   --vs-slate: #9FB1C4;
+
+  --vs-sys-shape-corner-extra-large: 28px;
+  --vs-sys-shape-corner-extra-small: 4px;
+  --vs-sys-shape-corner-full: 9999px;
+  --vs-sys-shape-corner-large: 16px;
+  --vs-sys-shape-corner-medium: 12px;
+  --vs-sys-shape-corner-none: 0;
+  --vs-sys-shape-corner-small: 8px;
+
+  --vs-sys-space-0: 0;
+  --vs-sys-space-1: 4px;
+  --vs-sys-space-2: 8px;
+  --vs-sys-space-3: 12px;
+  --vs-sys-space-4: 16px;
+  --vs-sys-space-5: 20px;
+  --vs-sys-space-6: 24px;
+  --vs-sys-space-8: 32px;
+  --vs-sys-space-10: 40px;
+  --vs-sys-space-12: 48px;
+  --vs-sys-space-16: 64px;
+
+  --vs-sys-type-font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --vs-sys-type-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+  --vs-sys-type-font-size-body-large: 16px;
+  --vs-sys-type-font-size-body-medium: 14px;
+  --vs-sys-type-font-size-body-small: 12px;
+  --vs-sys-type-font-size-display-small: 36px;
+  --vs-sys-type-font-size-headline-medium: 28px;
+  --vs-sys-type-font-size-label-large: 14px;
+  --vs-sys-type-font-size-label-medium: 12px;
+  --vs-sys-type-font-size-label-small: 11px;
+  --vs-sys-type-font-size-title-large: 22px;
+  --vs-sys-type-font-size-title-medium: 16px;
+  --vs-sys-type-font-weight-bold: 700;
+  --vs-sys-type-font-weight-medium: 500;
+  --vs-sys-type-font-weight-regular: 400;
+  --vs-sys-type-font-weight-semibold: 600;
+  --vs-sys-type-line-height-body-medium: 20px;
 }

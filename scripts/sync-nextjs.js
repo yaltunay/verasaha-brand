@@ -31,6 +31,10 @@ if (clean) rmrf(dest);
 fs.mkdirSync(dest, { recursive: true });
 
 copyDir(path.join(repoRoot, "assets"), path.join(dest, "assets"));
+const exportsSrc = path.join(repoRoot, "exports");
+if (fs.existsSync(exportsSrc)) {
+  copyDir(exportsSrc, path.join(dest, "exports"));
+}
 fs.copyFileSync(path.join(repoRoot, "site.webmanifest"), path.join(dest, "site.webmanifest"));
 fs.copyFileSync(path.join(repoRoot, "assets", "verasaha.css"), path.join(dest, "verasaha.css"));
 

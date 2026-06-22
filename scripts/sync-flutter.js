@@ -32,16 +32,41 @@ async function main() {
   if (clean) rmrf(destRoot);
   fs.mkdirSync(destRoot, { recursive: true });
 
-  // assets/exports -> assets/brand/exports
-  const exportsSrc = path.join(repoRoot, "assets", "exports");
-  if (fs.existsSync(exportsSrc)) {
-    copyDir(exportsSrc, path.join(destRoot, "exports"));
+  // assets/exports -> assets/brand/exports (PWA / native icon bundles)
+  const assetExportsSrc = path.join(repoRoot, "assets", "exports");
+  if (fs.existsSync(assetExportsSrc)) {
+    copyDir(assetExportsSrc, path.join(destRoot, "exports"));
   }
 
   // assets/svg -> assets/brand/svg
   const svgSrc = path.join(repoRoot, "assets", "svg");
   if (fs.existsSync(svgSrc)) {
     copyDir(svgSrc, path.join(destRoot, "svg"));
+  }
+
+  // Flutter-specific output directory
+  const flutterDir = path.join(destRoot, "flutter");
+  fs.mkdirSync(flutterDir, { recursive: true });
+
+  // exports/flutter -> assets/brand/flutter (generated token export)
+  const flutterExportSrc = path.join(repoRoot, "exports", "flutter");
+  if (fs.existsSync(flutterExportSrc)) {
+    copyDir(flutterExportSrc, flutterDir);
+  }
+
+  // Dart compile-time import: single copy under lib/core/theme (no manual step).
+  const tokenExport = path.join(flutterDir, "verasaha_tokens.dart");
+  const libThemeDir = path.join(target, "lib", "core", "theme");
+  const libTokenDest = path.join(libThemeDir, "verasaha_tokens.dart");
+  if (fs.existsSync(tokenExport)) {
+    fs.mkdirSync(libThemeDir, { recursive: true });
+    fs.copyFileSync(tokenExport, libTokenDest);
+  }
+
+  // Generated token bridge exports (tailwind json/preset) -> assets/brand/exports/generated
+  const generatedExportsSrc = path.join(repoRoot, "exports", "tailwind");
+  if (fs.existsSync(generatedExportsSrc)) {
+    copyDir(generatedExportsSrc, path.join(destRoot, "exports", "generated", "tailwind"));
   }
 
   // verasaha.css (opsiyonel, web/desktop için)
@@ -51,9 +76,6 @@ async function main() {
   }
 
   // Flutter-specific adaptive foreground (transparent, icon only)
-  const flutterDir = path.join(destRoot, "flutter");
-  fs.mkdirSync(flutterDir, { recursive: true });
-
   const iconSvg = path.join(repoRoot, "assets", "svg", "verasaha-icon-master.svg");
   const adaptivePng = path.join(flutterDir, "adaptive_foreground.png");
 
@@ -89,6 +111,9 @@ async function main() {
   }
 
   console.log("✅ Brand synced for Flutter:", destRoot);
+  if (fs.existsSync(libTokenDest)) {
+    console.log("✅ verasaha_tokens.dart copied to lib/core/theme/ (Dart import)");
+  }
   console.log();
   console.log("pubspec.yaml assets example:");
   console.log("  assets:");

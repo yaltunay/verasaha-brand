@@ -5,6 +5,8 @@ Bu repo **Verasaha** için tek “source of truth” brand deposudur.
 ## Komutlar
 ```bash
 npm i
+npm run build:tokens
+npm run verify:tokens
 npm run verify
 npm run build:meta
 npm run build:icons
@@ -12,6 +14,25 @@ npm run build:web
 node scripts/sync-brand.js /path/to/project --clean
 npm run package:release
 ```
+
+## Design Tokens (Material 3)
+
+Tek yetkili kaynak: `config/design-tokens.json`
+
+```bash
+npm run build:tokens    # CSS + Flutter + Tailwind export üret
+npm run verify:tokens   # Üretilmiş artefakt smoke check
+```
+
+Üretilen çıktılar:
+
+- `assets/verasaha.css` — `:root` / `[data-theme="dark"]` CSS değişkenleri
+- `exports/flutter/verasaha_tokens.dart` — Flutter sabitleri
+- `exports/tailwind/vs-preset.js` — Tailwind preset bridge
+
+Ayrıntılı sözleşme: `config/TOKEN_CONTRACT.md`
+
+**Kararlar:** İlk production **Light Theme**; dark token'lar dark-ready; legacy `--vs-*` alias'lar geçiş süresince korunur; consumer migration ayrı task'larda yapılır.
 
 ## Sync sonrası yollar
 - Light header: `/brand/assets/svg/verasaha-lockup-horizontal.svg`
@@ -81,6 +102,7 @@ Kullanım rehberi ve örnek HTML için:
   - Sync: `node scripts/sync-flutter.js /path/to/flutter-app --clean`
   - Beklenen path’ler:
     - `assets/brand/exports/`, `assets/brand/svg/`, `assets/brand/flutter/`
+    - `lib/core/theme/verasaha_tokens.dart` (sync otomatik kopyalar; Dart import)
   - Launcher icons için `flutter_launcher_icons` kullanımı:
     - Örnek config: `examples/flutter/flutter_launcher_icons.yaml`
   - Ayrıntılı kurulum: `examples/flutter-setup.md`
