@@ -15,9 +15,21 @@ node scripts/sync-brand.js /path/to/project --clean
 npm run package:release
 ```
 
+## UI Standards Contract (semantic components)
+
+**Canonical document:** [`config/UI_STANDARDS_CONTRACT.md`](config/UI_STANDARDS_CONTRACT.md)  
+**Machine-readable companion:** [`config/ui-component-contract.json`](config/ui-component-contract.json)
+
+`verasaha-brand` owns VeraSaha visual foundations **and** reusable UI semantic decisions (button hierarchy, close actions, form chrome, checkbox, modal/panel, notifications). App, Landing, and Mobile are consumers.
+
+```bash
+npm run verify:ui-contract   # UI standards document + companion JSON
+npm run verify               # secrets + UI contract
+```
+
 ## Design Tokens (Material 3)
 
-Tek yetkili kaynak: `config/design-tokens.json`
+Tek yetkili token kaynağı: `config/design-tokens.json`
 
 ```bash
 npm run build:tokens    # CSS + Flutter + Tailwind export üret
