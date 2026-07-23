@@ -2,11 +2,15 @@
 
 VeraSaha Standard Material 3 Theme için merkezi token sözleşmesi.
 
+Semantik UI kararları (buton hiyerarşisi, close, form, checkbox, modal, notification) bu dosyada değil; kanonik belge: [`UI_STANDARDS_CONTRACT.md`](./UI_STANDARDS_CONTRACT.md).
+
 ## Source of truth
 
 | Dosya | Rol |
 |-------|-----|
-| `config/design-tokens.json` | **Tek yetkili kaynak** — ref palette, sys.color (light/dark), shape, space, type, legacy alias tanımları |
+| `config/design-tokens.json` | **Tek yetkili token kaynağı** — ref palette, sys.color (light/dark), shape, space, type, legacy alias tanımları |
+| `config/UI_STANDARDS_CONTRACT.md` | **Tek yetkili UI semantik sözleşmesi** — consumer mapping ve exception kuralları |
+| `config/ui-component-contract.json` | UI sözleşmesinin makine-doğrulanabilir özeti |
 | `config/brand.tokens.json` | Deprecated — geriye dönük referans |
 | `config/brand.colors.json` | Deprecated — `ref.palette` içine birleştirildi |
 

@@ -1,0 +1,232 @@
+{
+  "schema": "verasaha-ui-component-contract-v1",
+  "version": "1.2.0",
+  "canonicalDocument": "config/UI_STANDARDS_CONTRACT.md",
+  "tokenSource": "config/design-tokens.json",
+  "tokenContract": "config/TOKEN_CONTRACT.md",
+  "generatedCss": "assets/verasaha.css",
+  "requiredDocumentSections": [
+    "Purpose and ownership",
+    "Consumer repositories",
+    "Token ownership",
+    "Semantic component ownership",
+    "Button hierarchy",
+    "Action ordering",
+    "Close-action standard",
+    "Form-control standard",
+    "Form-copy and placeholder standard",
+    "Semantic Typography Roles",
+    "Checkbox and filter-checkbox standard",
+    "Modal / panel standard",
+    "Notification standard",
+    "Responsive behavior",
+    "Accessibility requirements",
+    "Feature-local CSS boundary",
+    "Exception approval process",
+    "New token / variant / component decision process",
+    "Consumer implementation mapping",
+    "Known legacy / non-canonical inventory",
+    "Unresolved decisions",
+    "Version / change ownership"
+  ],
+  "requiredTokenCssVariables": [
+    "--vs-sys-color-primary",
+    "--vs-sys-color-on-primary",
+    "--vs-sys-color-error",
+    "--vs-sys-color-on-error",
+    "--vs-sys-color-success",
+    "--vs-sys-color-warning",
+    "--vs-sys-color-info",
+    "--vs-sys-color-on-surface-variant",
+    "--vs-sys-shape-corner-medium",
+    "--vs-sys-space-2",
+    "--vs-sys-space-4",
+    "--vs-sys-type-font-size-label-field",
+    "--vs-sys-type-font-weight-regular",
+    "--vs-sys-type-line-height-body-medium"
+  ],
+  "approvedExamples": {
+    "Düzenlemeyi iptal et": {
+      "semantic": "secondary-cancel",
+      "appClasses": ["admin-btn", "admin-btn--secondary"]
+    },
+    "Değişiklikleri kaydet": {
+      "semantic": "primary",
+      "appClasses": ["admin-btn"]
+    },
+    "Kapat": {
+      "semantic": "close-secondary",
+      "appClasses": ["admin-btn", "admin-btn--secondary"]
+    },
+    "Şirket veya müşteri adı": {
+      "semantic": "field-label",
+      "role": "field-label",
+      "appClasses": ["admin-label"]
+    },
+    "Görüşülen firmalar": {
+      "semantic": "field-label",
+      "role": "field-label",
+      "appClasses": ["admin-label"]
+    },
+    "Örn. Nova Teknoloji": {
+      "semantic": "form-placeholder-example",
+      "role": "placeholder",
+      "appClasses": ["admin-input"]
+    }
+  },
+  "formCopyStandard": {
+    "id": "form-copy-and-placeholder",
+    "documentSection": "Form-copy and placeholder standard",
+    "approvedLabelExample": "Şirket veya müşteri adı",
+    "approvedPlaceholderExample": "Örn. Nova Teknoloji",
+    "forbiddenVisibleLabelExample": "Şirket/müşteri adı",
+    "placeholderPreferenceOrder": ["realistic-example", "expected-format", "concise-action-guidance"],
+    "placeholderNeverReplacesLabel": true
+  },
+  "typographyStandard": {
+    "id": "semantic-typography-roles",
+    "documentSection": "Semantic Typography Roles",
+    "canonicalAppFieldLabelClass": "admin-label",
+    "fieldLabel": {
+      "roleId": "field-label",
+      "fontSizeToken": "--vs-sys-type-font-size-label-field",
+      "fontSizeRaw": "13px",
+      "fontWeightToken": "--vs-sys-type-font-weight-regular",
+      "colorToken": "--vs-sys-color-on-surface-variant",
+      "lineHeightToken": "--vs-sys-type-line-height-body-medium",
+      "appClass": "admin-label",
+      "approvedExamples": ["Görüşülen firmalar", "Şirket veya müşteri adı"],
+      "forbiddenRawSizes": ["0.82rem"]
+    },
+    "requiredRoleIds": [
+      "page-title",
+      "page-description",
+      "section-title",
+      "subsection-title",
+      "modal-title",
+      "field-label",
+      "inline-label",
+      "body",
+      "body-secondary",
+      "hint",
+      "validation-error",
+      "status",
+      "table-heading",
+      "empty-title",
+      "empty-body",
+      "action-text",
+      "navigation-text",
+      "badge-text"
+    ]
+  },
+  "components": [
+    {
+      "id": "button-primary",
+      "semantic": "primary-affirmative",
+      "appClasses": ["admin-btn"],
+      "actionOrder": "completion-second",
+      "tokens": ["--vs-sys-color-primary", "--vs-sys-color-on-primary"]
+    },
+    {
+      "id": "button-secondary",
+      "semantic": "secondary-cancel-close",
+      "appClasses": ["admin-btn", "admin-btn--secondary"],
+      "actionOrder": "cancel-first",
+      "tokens": ["--vs-sys-color-primary"]
+    },
+    {
+      "id": "button-destructive",
+      "semantic": "destructive",
+      "appClasses": ["admin-btn", "admin-btn--danger"],
+      "actionOrder": "completion-second",
+      "tokens": ["--vs-sys-color-error", "--vs-sys-color-on-error"]
+    },
+    {
+      "id": "close-text",
+      "semantic": "modal-panel-close",
+      "appClasses": ["admin-btn", "admin-btn--secondary"],
+      "tokens": ["--vs-sys-color-primary"]
+    },
+    {
+      "id": "action-group-modal",
+      "semantic": "modal-actions",
+      "appClasses": ["admin-modal__actions"],
+      "tokens": ["--vs-sys-space-2", "--vs-sys-space-4"]
+    },
+    {
+      "id": "action-group-filter",
+      "semantic": "filter-actions",
+      "appClasses": ["admin-filter-actions"],
+      "tokens": ["--vs-sys-space-2"]
+    },
+    {
+      "id": "form-label",
+      "semantic": "form-label",
+      "appClasses": ["admin-label", "admin-label--inline"],
+      "tokens": []
+    },
+    {
+      "id": "form-control",
+      "semantic": "input-select-textarea",
+      "appClasses": ["admin-input"],
+      "tokens": ["--vs-sys-color-outline", "--vs-sys-color-primary"]
+    },
+    {
+      "id": "filter-checkbox",
+      "semantic": "filter-checkbox",
+      "appClasses": ["admin-filter-checkbox"],
+      "tokens": []
+    },
+    {
+      "id": "modal-shell",
+      "semantic": "modal-panel",
+      "appClasses": [
+        "admin-modal-backdrop",
+        "admin-modal",
+        "admin-modal--md",
+        "admin-modal__header",
+        "admin-modal__actions"
+      ],
+      "tokens": ["--vs-sys-color-on-surface", "--vs-sys-space-5", "--vs-sys-shape-corner-medium"]
+    },
+    {
+      "id": "notification-host",
+      "semantic": "app-notification",
+      "appClasses": ["app-notification-host"],
+      "appComponents": ["AppNotificationService", "AppNotificationHostComponent"],
+      "tokens": ["--vs-sys-color-success", "--vs-sys-color-warning", "--vs-sys-color-error", "--vs-sys-color-info"]
+    },
+    {
+      "id": "message-error",
+      "semantic": "inline-error-message",
+      "appClasses": ["admin-msg--error"],
+      "tokens": ["--vs-sys-color-error-container", "--vs-sys-color-on-error-container"]
+    },
+    {
+      "id": "message-success",
+      "semantic": "inline-success-message",
+      "appClasses": ["admin-msg--success"],
+      "tokens": ["--vs-sys-color-success-container", "--vs-sys-color-on-success-container"]
+    },
+    {
+      "id": "message-warning",
+      "semantic": "inline-warning-message",
+      "appClasses": ["admin-msg--warning"],
+      "tokens": ["--vs-sys-color-warning-container", "--vs-sys-color-on-warning-container"]
+    }
+  ],
+  "legacyNonCanonical": [
+    {
+      "id": "meeting-detail-action-link-btn",
+      "appClasses": ["meeting-detail__action-link-btn", "meeting-detail__action-link"],
+      "status": "REQUIRES_FUTURE_VISUAL_REMEDIATION",
+      "note": "Parallel Meeting feature button system; not an approved tertiary brand variant."
+    }
+  ],
+  "unresolvedDecisions": [
+    "tertiary-ghost-link-button-variant",
+    "icon-only-modal-close-component",
+    "dedicated-radio-chrome",
+    "landing-mobile-semantic-component-catalogs"
+  ]
+}
