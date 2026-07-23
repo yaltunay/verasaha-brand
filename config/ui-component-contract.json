@@ -1,6 +1,6 @@
 {
   "schema": "verasaha-ui-component-contract-v1",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "canonicalDocument": "config/UI_STANDARDS_CONTRACT.md",
   "tokenSource": "config/design-tokens.json",
   "tokenContract": "config/TOKEN_CONTRACT.md",
@@ -11,22 +11,31 @@
     "Token ownership",
     "Semantic component ownership",
     "Button hierarchy",
+    "Tertiary text action standard",
     "Action ordering",
     "Close-action standard",
+    "Modal icon-only close",
+    "Chip-clear contract",
     "Form-control standard",
     "Form-copy and placeholder standard",
     "Semantic Typography Roles",
+    "Required-field marker freeze",
     "Checkbox and filter-checkbox standard",
     "Modal / panel standard",
+    "Confirm dialog policy",
+    "Body scroll locking (deferred)",
     "Notification standard",
+    "Loading semantic roles",
+    "Empty and error kit status",
     "Responsive behavior",
     "Accessibility requirements",
     "Feature-local CSS boundary",
+    "App style-budget guard",
     "Exception approval process",
     "New token / variant / component decision process",
     "Consumer implementation mapping",
     "Known legacy / non-canonical inventory",
-    "Unresolved decisions",
+    "Unresolved and deferred decisions",
     "Version / change ownership"
   ],
   "requiredTokenCssVariables": [
@@ -57,6 +66,10 @@
     "Kapat": {
       "semantic": "close-secondary",
       "appClasses": ["admin-btn", "admin-btn--secondary"]
+    },
+    "Dosyayı aç": {
+      "semantic": "tertiary-text-action",
+      "appClasses": ["admin-btn", "admin-btn--tertiary"]
     },
     "Şirket veya müşteri adı": {
       "semantic": "field-label",
@@ -119,6 +132,14 @@
       "badge-text"
     ]
   },
+  "loadingRoles": [
+    "page-loading",
+    "section-loading",
+    "list-table-loading",
+    "button-busy",
+    "modal-busy",
+    "inline-async-loading"
+  ],
   "components": [
     {
       "id": "button-primary",
@@ -142,10 +163,40 @@
       "tokens": ["--vs-sys-color-error", "--vs-sys-color-on-error"]
     },
     {
+      "id": "button-tertiary",
+      "semantic": "tertiary-text-action",
+      "appClasses": ["admin-btn", "admin-btn--tertiary"],
+      "actionOrder": "low-emphasis",
+      "tokens": ["--vs-sys-color-primary"],
+      "implementationStatus": "contract-approved-consumer-deferred",
+      "note": "Ghost variant is not approved. Migrate meeting-detail__action-link* to tertiary where low-emphasis."
+    },
+    {
       "id": "close-text",
-      "semantic": "modal-panel-close",
+      "semantic": "modal-panel-close-canonical",
       "appClasses": ["admin-btn", "admin-btn--secondary"],
       "tokens": ["--vs-sys-color-primary"]
+    },
+    {
+      "id": "close-icon-modal",
+      "semantic": "modal-icon-only-close-optional",
+      "appClasses": [],
+      "tokens": ["--vs-sys-color-primary"],
+      "implementationStatus": "contract-approved-consumer-deferred",
+      "note": "Optional alternative to text Kapat. Not for chip-clear. Recommended min hit target 44x44 CSS px."
+    },
+    {
+      "id": "chip-clear",
+      "semantic": "chip-clear-selection",
+      "appClasses": [],
+      "tokens": ["--vs-sys-color-on-surface-variant"],
+      "implementationStatus": "contract-approved-consumer-deferred",
+      "accessibleLabelPatterns": [
+        "{label} seçimini kaldır",
+        "Seçimi temizle",
+        "Tüm seçimleri temizle"
+      ],
+      "note": "Dedicated contract; must not share modal icon-close semantics."
     },
     {
       "id": "action-group-modal",
@@ -219,14 +270,51 @@
     {
       "id": "meeting-detail-action-link-btn",
       "appClasses": ["meeting-detail__action-link-btn", "meeting-detail__action-link"],
-      "status": "REQUIRES_FUTURE_VISUAL_REMEDIATION",
-      "note": "Parallel Meeting feature button system; not an approved tertiary brand variant."
+      "status": "MIGRATE_TO_TERTIARY",
+      "note": "Parallel Meeting feature button system; migrate low-emphasis actions to admin-btn admin-btn--tertiary. Consumer remediation deferred."
+    },
+    {
+      "id": "native-window-confirm-meeting-complete-file-delete",
+      "status": "MIGRATE_TO_ADMIN_MODAL_CONFIRM",
+      "note": "Existing window.confirm call sites do not block production demo; prefer destructive-first migration (B). New native confirm forbidden."
     }
   ],
+  "settledDecisions": [
+    "tertiary-text-action",
+    "modal-icon-only-close-optional",
+    "chip-clear-semantic-contract",
+    "loading-semantic-roles-only",
+    "empty-kit-deferred",
+    "error-kit-deferred-keep-validation-notification",
+    "required-marker-freeze",
+    "native-confirm-policy",
+    "body-scroll-lock-deferred",
+    "app-style-budget-hard-rule"
+  ],
   "unresolvedDecisions": [
-    "tertiary-ghost-link-button-variant",
-    "icon-only-modal-close-component",
     "dedicated-radio-chrome",
-    "landing-mobile-semantic-component-catalogs"
-  ]
+    "landing-mobile-semantic-component-catalogs",
+    "permanent-required-field-marker-a-b-c"
+  ],
+  "deferredDecisions": [
+    "full-loading-spinner-skeleton-kit",
+    "app-reusable-empty-state-kit",
+    "inline-section-error-contract-post-feedback",
+    "page-retry-auth-forbidden-not-found-error-kits",
+    "chip-clear-consumer-implementation",
+    "tertiary-consumer-implementation",
+    "modal-icon-close-consumer-implementation",
+    "native-confirm-consumer-migration",
+    "body-scroll-lock-implementation"
+  ],
+  "budgetGuard": {
+    "rule": "no-net-new-visual-scss-on-near-budget-without-reduction",
+    "angularBudgetIncreaseAllowed": false,
+    "knownNearBudgetSurfaces": [
+      "meeting-list.component.scss",
+      "shell-account-menu",
+      "company-multi-filter-combobox",
+      "tenant-company-list"
+    ]
+  }
 }

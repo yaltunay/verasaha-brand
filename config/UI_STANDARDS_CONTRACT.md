@@ -3,7 +3,7 @@
 **Canonical path:** `config/UI_STANDARDS_CONTRACT.md`  
 **Machine-readable companion:** `config/ui-component-contract.json`  
 **Token foundation:** `config/design-tokens.json` + `config/TOKEN_CONTRACT.md`  
-**Contract version:** `1.0.0`  
+**Contract version:** `1.3.0`  
 **Ownership:** `verasaha-brand` (visual foundations and reusable UI semantic decisions)
 
 Bu belge VeraSaha ürününün **görsel ve etkileşim semantiği** için tek yetkili insan-okur sözleşmesidir. Token değerleri `design-tokens.json` içinde yaşar; bu sözleşme **hangi semantik elemanın hangi hiyerarşi ve consumer sözleşmesini** kullandığını tanımlar.
@@ -65,9 +65,11 @@ Legacy alias (`--vs-blue`, `--vs-dark`, …) geçiş içindir; yeni kod sistem t
 | Primary button | Affirmative completion | `.admin-btn` (default = primary) | Layout only |
 | Secondary / cancel / close text | Non-destructive alternative | `.admin-btn.admin-btn--secondary` | Layout only |
 | Destructive | Irreversible / materially destructive | `.admin-btn.admin-btn--danger` | Layout only |
-| Tertiary / ghost / link action | **Not a separate approved App button variant yet** | — | Do not invent; see §19 |
-| Text close (`Kapat`) | Secondary close contract | `.admin-btn.admin-btn--secondary` (+ optional feature layout class) | No native unstyled button |
-| Icon-only close | Allowed only if shared component exists | **No dedicated shared App icon-close component documented** | Do not invent |
+| Tertiary text action | Low-emphasis actionable command | `.admin-btn.admin-btn--tertiary` | Layout only; no ghost variant |
+| Ghost action | **Not approved** | — | Do not invent |
+| Text close (`Kapat`) | Secondary close contract (canonical) | `.admin-btn.admin-btn--secondary` (+ optional feature layout class) | No native unstyled button |
+| Modal icon-only close | Optional alternative to text close | Shared App icon-close when implemented (§7b) | Do not invent ad-hoc; not for chips |
+| Chip-clear | Dedicated clear/remove selection chrome | Consumer map after App adapter (§7c) | Not modal icon-close |
 | Action group | Secondary first, primary/destructive second | `.admin-modal__actions` or `.admin-filter-actions` | Feature wrapper OK |
 | Form label | Canonical label chrome | `.admin-label` / `.admin-label--inline` | Feature field layout OK |
 | Text input / select / textarea | Shared chrome | `.admin-input` (native `select`/`textarea` with same class where App pattern uses it) | No parallel chrome |
@@ -87,13 +89,17 @@ Landing / Mobile mapping: token ve theme bridge kullanır; App `admin-*` sınıf
 | **Primary** | Save, Create, Confirm, Apply, Continue | `.admin-btn` |
 | **Secondary** | Cancel, Back, Close, Dismiss, non-destructive alternative | `.admin-btn.admin-btn--secondary` |
 | **Destructive** | Delete, permanently revoke, irreversible confirm | `.admin-btn.admin-btn--danger` |
+| **Tertiary** | Low-emphasis text/action command (row edit, open, similar) | `.admin-btn.admin-btn--tertiary` |
 
 Kurallar:
 
 - Cancel, primary/save ile görsel olarak yarışamaz veya onu geçemez.
+- Tertiary, primary/secondary/destructive ile görsel veya semantik olarak yarışamaz.
+- **Ghost action onaylı değildir**; tertiary yerine ghost icat edilmez.
 - Eşdeğer semantik aksiyonlar App genelinde **aynı** canonical class/component kullanır.
 - VeraSaha shared button contract varken düz native browser button kabul edilmez.
 - Busy/disabled: native `disabled` + mevcut `.admin-btn:disabled` davranışı; paralel busy chrome yok.
+- Navigation-only hedefler link kalır (`.admin-link` / `navigation-text`); yalnızca görsel stil için aksiyon link yapılmaz.
 
 ### Onaylı örnek (Meeting Notes edit actions)
 
@@ -102,6 +108,25 @@ Kurallar:
 | `Düzenlemeyi iptal et` | Secondary / cancel → `.admin-btn.admin-btn--secondary` |
 | `Değişiklikleri kaydet` | Primary → `.admin-btn` |
 | `Kapat` | Close / secondary → `.admin-btn.admin-btn--secondary` |
+
+### Tertiary text action standard
+
+Brand tertiary text action **onaylıdır**. Ghost **onaylı değildir**.
+
+| | |
+|--|--|
+| Canonical App class | `.admin-btn.admin-btn--tertiary` |
+| Purpose | Low-emphasis text/action command |
+| Typography role | `action-text` (düşük vurgu sunumu; primary fill yok) |
+
+**Allowed (örnek):** row-level edit/open; low-emphasis command; `meeting-detail__action-link*` migration target; dashboard quick / secondary-low emphasis **yalnız** gerçekten actionable ise.
+
+**Forbidden:** Save, Create, Submit, Confirm; destructive actions; Cancel, Close, Dismiss; breadcrumb; navigation-only link.
+
+Landing mapping (consumer follow-on): `textLink` / muted text actions → tertiary semantiği; App `admin-*` class kopyalanmaz.  
+Mobile mapping (gate kapalı): `TextButton` ↔ tertiary; implementasyon ayrı görev.
+
+Onaylı tertiary örnek etiketi (contract / verify): `Dosyayı aç` → `.admin-btn.admin-btn--tertiary`.
 
 ---
 
@@ -120,12 +145,48 @@ Responsive: narrow viewports may stretch buttons (existing `.admin-modal__action
 
 ## 7) Close-action standard
 
-- Modal/panel close uses **one** documented pattern: text close via secondary button contract.
+- Modal/panel **canonical** close: text close via secondary button contract (`Kapat` + `.admin-btn.admin-btn--secondary`).
 - Accessible name required (`aria-label` and/or visible text such as `Kapat`).
 - `type="button"` required.
 - Keyboard + shared modal dismiss directive behavior preserved (`appAdminModalBehavior` in App).
 - Busy / non-dismissible states follow existing shared modal busy contract; do not invent a second Escape policy.
-- Icon-only close: only after a shared component is approved in this contract (§19).
+- Modal icon-only close is an **optional** Brand-approved alternative (§7b); not mandatory on every modal.
+- Chip-clear is a **separate** contract (§7c); modal icon-close must not be reused for chips.
+
+### Modal icon-only close
+
+Modal icon-only close Brand-approved as an **optional** alternative. Text `Kapat` remains **canonical and sufficient**. Icon-only close is **not** co-canonical / mandatory for every modal.
+
+| Rule | Requirement |
+|------|-------------|
+| Accessible name | Required; Turkish default `Kapat` unless context needs a more specific label |
+| Element | Focusable control; App/Landing: `type="button"` where applicable |
+| Focus | `:focus-visible` (or platform equivalent) required |
+| Hit target | Minimum comfortable hit target: **44×44 CSS px** recommended |
+| Keyboard | Tab-focusable; Enter/Space activate |
+| Escape | Owned by modal behavior contract; busy / non-dismissible rules respected |
+| Forbidden reuse | Must not be used for chip-clear / autocomplete clear without §7c |
+
+**Allowed contexts:** modal/dialog header (App `.admin-modal*`; Landing dialog e.g. ContactForm KVKK).  
+**Forbidden contexts:** chip remove; filter clear; combobox clear; toast dismiss (notification host owns dismiss).
+
+Consumer implementation of a shared App icon-close component is **deferred**; until then do not invent feature-local modal × chrome. Landing KVKK Lucide X + `aria-label="Kapat"` aligns with this optional contract when remediated.
+
+### Chip-clear contract
+
+Dedicated chip-clear semantic contract is **approved**. **Consumer implementation is deferred.** Chip-clear must **not** share modal icon-close semantics.
+
+**In scope:** removable selected chips; autocomplete selected values; filter selected values; clear single selection; clear all selection; relationship to `+N` compact selected summary.
+
+**Accessible label patterns:**
+
+- `"{label} seçimini kaldır"`
+- `Seçimi temizle`
+- `Tüm seçimleri temizle`
+
+**Interaction:** interactive clear controls are focusable buttons; Enter and Space activate; dense hit target allowed but must remain accessible; decorative measurement-only close glyphs must **not** be interactive.
+
+App evidence (future map): company multi-filter / search combobox clear patterns. Mobile future: search clear ↔ chip-clear (gate closed).
 
 ---
 
@@ -137,6 +198,7 @@ Responsive: narrow viewports may stretch buttons (existing `.admin-modal__action
 | Text / select / textarea | Shared chrome, focus, disabled | `.admin-input` |
 | Help / hint | Adjacent helper, not toast | Existing field helper patterns |
 | Validation error | Inline / role=alert where established | Field error + `.admin-msg--error` for page messages |
+| Required status | Freeze: no new visual markers (§8d) | Label + validation + `aria-required` / helpers |
 | Disabled / read-only | Reduced opacity / not-allowed cursor | `:disabled` on `.admin-input` / `.admin-btn` |
 
 Feature-local CSS may own layout grids; must not recreate border, radius, focus ring, or disabled chrome for standard controls.
@@ -295,6 +357,29 @@ Typography changes must preserve visible labels, `for`/`id`, heading hierarchy i
 
 ---
 
+## 8d) Required-field marker freeze
+
+**Freeze (Phase 2):** Do **not** add new visual required-field markers (new `*`, new “(zorunlu)” patterns, or parallel marker systems) in consumer features.
+
+Current behavior remains **tolerated as known inconsistency** until a permanent product decision:
+
+| Surface | Current evidence |
+|---------|------------------|
+| App | Profile visual `*`; `adminFormAriaRequired` helper elsewhere |
+| Landing | Textual required indicator in some contexts (e.g. ContactForm `(zorunlu)`) |
+| Mobile | Label `" *"` on many forms, not consistently (e.g. cancel reason) |
+
+**Keep:** visible associated label; validation messages; `aria-required` / established helpers.
+
+**Permanent required marker decision — deferred (user product choice later):**
+
+- **A** — No visible marker; rely on label, validation, and `aria-required`
+- **B** — Brand-controlled `*` marker
+- **C** — Turkish “Zorunlu” marker
+
+Until A/B/C is chosen and written, agents must not invent a third marker style.
+
+---
 
 ## 9) Checkbox and filter-checkbox standard
 
@@ -319,6 +404,26 @@ Radio: App does not yet expose a separately named shared radio chrome contract i
 
 Feature panels (e.g. Meeting Notes) may use `.admin-modal` shell with feature layout classes, but must not invent a second action hierarchy or unstyled close control.
 
+Close: text `Kapat` canonical (§7); optional icon-only (§7b). Confirm dialogs: §10b. Body scroll lock: §10c (deferred).
+
+### Confirm dialog policy
+
+- **New** native `window.confirm` usage is **forbidden** where VeraSaha shared modal apply.
+- Future migration target: shared admin modal confirm (App pattern: e.g. meeting note delete confirm).
+- Initial future implementation preference: migrate **destructive** native confirms first (preference **B**); full remaining-native migration (**C**) is optional later.
+- Existing native confirms (e.g. meeting complete, meeting file delete) do **not** block production demo; **consumer migration is deferred**.
+
+### Body scroll locking (deferred)
+
+Body scroll lock **implementation remains deferred**.
+
+Known consumer inconsistency:
+
+- App shared modal behavior directive currently does **not** own body scroll lock (focus trap + Escape only).
+- Landing KVKK modal uses local `document.body.style.overflow = 'hidden'`.
+
+Nested modal and mobile-browser overflow behavior require careful future design (App directive option and/or Brand-level cross-consumer contract). **No immediate implementation.**
+
 ---
 
 ## 11) Notification standard
@@ -331,6 +436,36 @@ Feature panels (e.g. Meeting Notes) may use `.admin-modal` shell with feature la
 - Single central owner: `AppNotificationService` + `app-notification-host`.
 - Feature-local duplicate toast/snackbar systems are prohibited.
 - Field validation errors are not notifications unless product explicitly routes them through the host.
+- **Inline validation must remain inline**; validation errors must **not** be converted into transient toast.
+- Mutation result notifications remain centralized on the host.
+
+### Loading semantic roles
+
+Only **semantic loading roles** are documented now. **No full loading kit** and **no new Brand loading component** are approved.
+
+| Role | Intent |
+|------|--------|
+| Page loading | Entire page/route busy |
+| Section loading | Card/panel/section busy |
+| List/table loading | Collection fetch busy |
+| Button busy | Submit/action in flight (`disabled` + existing busy affordances) |
+| Modal busy | Dialog non-dismissible / Escape blocked per shared modal busy |
+| Inline async loading | Combobox/overlay/inline status text |
+
+Already covered in part: button disabled/busy (§5); modal busy (§7 / App directive). Full spinner/skeleton kit remains **deferred**.
+
+### Empty and error kit status
+
+**Empty states (decision D now):** Reusable empty-state kit remains **deferred** (screenshot / user guide refresh / post-feedback). Typography roles `empty-title` and `empty-body` already exist (§8c). App empty-state kit and broader visual standardization remain deferred. Feature-local empties may continue until a later Brand/App contract.
+
+**Error states:** Keep existing validation (§8) and notification (§11) standards. **No full error-state kit** now.
+
+| Boundary | Status |
+|----------|--------|
+| Inline validation | Required inline; not toast |
+| Transient / mutation notification | Central host |
+| Inline section error contract | Optional; reconsider **post-feedback** |
+| Blocking page / retryable / auth / forbidden / not-found kits | **Deferred** |
 
 ---
 
@@ -358,7 +493,20 @@ Feature panels (e.g. Meeting Notes) may use `.admin-modal` shell with feature la
 
 **Allowed:** feature layout, positioning, content arrangement, feature-specific wrappers that do not redefine chrome.
 
-**Forbidden without documented exception:** recreating buttons, standard inputs/labels, checkboxes, modal action areas, notifications, shared focus/disabled/busy states; arbitrary new color/spacing/radius/shadow/z-index/breakpoint; parallel class systems that copy `admin-*` with different names.
+**Forbidden without documented exception:** recreating buttons, standard inputs/labels, checkboxes, modal action areas, notifications, shared focus/disabled/busy states; arbitrary new color/spacing/radius/shadow/z-index/breakpoint; parallel class systems that copy `admin-*` with different names; inventing ghost buttons or unapproved icon-close/chip chrome.
+
+### App style-budget guard
+
+**Hard rule:** Near-budget App component SCSS files must **not** receive **net new visual SCSS** without prior reduction. Angular style budgets must **not** be increased.
+
+Near-budget / known risk surfaces (non-exhaustive):
+
+- `meeting-list.component.scss` (styles often owned globally via `_meeting-list-shared.scss`)
+- `shell-account-menu` component styles
+- `company-multi-filter-combobox` component styles
+- `tenant-company-list` component styles
+
+Future visual tasks touching near-budget files must report: before size, after size, net delta, reduction or shared abstraction evidence, and budget warning/error state.
 
 ---
 
@@ -388,13 +536,14 @@ Silent feature exceptions are invalid.
 | Semantic | Primary App location |
 |----------|----------------------|
 | Buttons / inputs / modal / filter checkbox | `src/styles/admin-ui.scss` |
-| Selection overlays / multiselect | `src/styles/_selection-overlay.scss` |
+| Tertiary text action | `.admin-btn.admin-btn--tertiary` in `admin-ui.scss` (**consumer implementation deferred**) |
+| Selection overlays / multiselect / chip-clear map | `src/styles/_selection-overlay.scss` + combobox components (**chip-clear adapter deferred**) |
 | Notifications | `src/app/shared/notifications/*` |
-| Modal behavior directive | shared admin modal behavior (App) |
-| Meeting detail link-button parallel set | `src/styles/_meeting-detail-shared.scss` — **legacy / remediation** (§18) |
+| Modal behavior directive | shared admin modal behavior (App); scroll lock **not** owned yet (§10c) |
+| Meeting detail link-button parallel set | `src/styles/_meeting-detail-shared.scss` — migrate to tertiary / admin-btn* (§18) |
 
-Landing: `/brand/verasaha.css` + Tailwind preset.  
-Mobile: `verasaha_tokens.dart` → ThemeData (consumer wiring tasks).
+Landing: `/brand/verasaha.css` + Tailwind preset; optional modal icon-close (e.g. KVKK) follows §7b.  
+Mobile: `verasaha_tokens.dart` → ThemeData; semantic component catalog **deferred** (Mobile gate).
 
 ---
 
@@ -405,23 +554,46 @@ Mobile: `verasaha_tokens.dart` → ThemeData (consumer wiring tasks).
 | Meeting Notes `Kapat` (pre-remediation) | Unstyled / incomplete close | `.admin-btn.admin-btn--secondary` | App visual remediation |
 | Meeting Notes save (`Değişiklikleri kaydet` / add submit) | Uses `meeting-detail__action-link-btn` instead of primary `.admin-btn` | `.admin-btn` | App visual remediation |
 | Meeting Notes cancel | Must remain secondary | `.admin-btn.admin-btn--secondary` | Verify in remediation |
-| Meeting detail / participants actions | Parallel `meeting-detail__action-link*` system | Migrate to `admin-btn*` or approve as documented exception | App remediation / brand amendment |
+| Meeting detail / participants / files / met-contacts row actions | Parallel `meeting-detail__action-link*` system | Migrate to `.admin-btn.admin-btn--tertiary` (or primary/secondary/danger where hierarchy requires) | App remediation (**deferred**) |
+| Native `window.confirm` (meeting complete, file delete) | Browser confirm | Shared admin modal confirm (§10b); prefer destructive-first migrate | App remediation (**deferred**; does not block demo) |
+| Landing KVKK body scroll lock | Local `document.body.style.overflow` | Future Brand/App scroll-lock contract (§10c) | Deferred |
+| Required marker inconsistency | Profile `*`, Landing `(zorunlu)`, Mobile `" *"` | Freeze now (§8d); permanent A/B/C later | Deferred product decision |
 | Any native `<button>` without `admin-btn` where shared contract applies | Non-canonical | Shared button classes | App remediation |
 
 This inventory does **not** authorize new parallel systems.
 
 ---
 
-## 19) Unresolved decisions
+## 19) Unresolved and deferred decisions
 
-`USER DECISION REQUIRED` before treating as settled:
+### Settled in Phase 2 (1.3.0) — do not re-open without Brand amendment
 
-1. **Tertiary / ghost / text-link button variant** for App: whether `meeting-detail__action-link*` becomes an approved brand tertiary contract or is fully migrated to `admin-btn*`.
-2. **Icon-only modal close** shared component: glyph, hit target, and whether text `Kapat` remains the only approved close.
-3. **Dedicated radio chrome** class set (if native radios need branded skin beyond browser default).
-4. **Landing / Mobile semantic component catalogs** beyond tokens (platform-native button hierarchies) — token ownership is settled; component catalogs remain consumer-follow-on.
+- Tertiary text action (`.admin-btn.admin-btn--tertiary`); ghost **not** approved
+- Modal icon-only close as **optional** alternative; text `Kapat` canonical
+- Chip-clear dedicated semantic contract (implementation deferred)
+- Loading **roles** documented; full loading kit deferred
+- Empty reusable kit deferred (decision D)
+- Full error kit deferred; validation + notification standards kept
+- Required-marker **freeze**; permanent A/B/C deferred
+- Native confirm policy (forbid new; migrate preference B later)
+- Body scroll lock implementation deferred
+- App style-budget hard rule documented
 
-Agents must **stop and request a Brand-contract decision** rather than inventing these in feature CSS.
+### Still unresolved — `USER DECISION REQUIRED` before inventing
+
+1. **Dedicated radio chrome** class set (if native radios need branded skin beyond browser default).
+2. **Landing / Mobile semantic component catalogs** beyond tokens — token ownership settled; catalogs remain consumer-follow-on (Mobile gate closed).
+3. **Permanent required-field marker** choice: A (none) / B (Brand `*`) / C (Turkish “Zorunlu”).
+
+### Deferred implementation / kits (documented; not inventable as feature-local kits)
+
+- Full spinner/skeleton loading kit
+- App reusable empty-state kit and screenshot/guide visual standardization
+- Inline section error contract (optional post-feedback) and page/retry/auth/forbidden/not-found error kits
+- Chip-clear / tertiary / modal icon-close / confirm **consumer** adapters
+- Body scroll lock in App directive or Brand-level cross-consumer contract
+
+Agents must **stop and request a Brand-contract decision** rather than inventing unresolved items in feature CSS. Deferred kits must not be invented as parallel feature systems.
 
 ---
 
@@ -430,10 +602,12 @@ Agents must **stop and request a Brand-contract decision** rather than inventing
 | Field | Value |
 |-------|-------|
 | Contract id | `verasaha-ui-standards-v1` |
-| Version | `1.2.0` |
+| Version | `1.3.0` |
 | Owner repo | `verasaha-brand` |
 | Change process | PR or direct `main` per brand git policy; bump version on material semantic changes |
 | Validator | `npm run verify:ui-contract` |
 | Companion JSON | `config/ui-component-contract.json` |
 
 Material changes update this document, the JSON companion, and the version fields together.
+
+**Version note (1.3.0):** Header previously drifted at `1.0.0` while companion JSON was `1.2.0`. Phase 2 material bump aligns header, §20, and JSON to **`1.3.0`**.

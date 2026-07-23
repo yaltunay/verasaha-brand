@@ -210,10 +210,112 @@ function main() {
   }
   ok("Semantic typography roles and field-label 13px contract verified");
 
+  if (contract.version !== "1.3.0") {
+    fail(`ui-component-contract.json version must be 1.3.0 (found ${contract.version})`);
+  }
+  if (!doc.includes("**Contract version:** `1.3.0`") && !doc.includes("| Version | `1.3.0` |")) {
+    fail("Canonical document must declare contract version 1.3.0 in header and/or §20");
+  }
+  ok("Contract version 1.3.0 aligned in JSON and document");
+
   if (!Array.isArray(contract.unresolvedDecisions)) {
     fail("unresolvedDecisions must be an array");
   }
-  ok(`Unresolved decisions listed (${contract.unresolvedDecisions.length}) — not treated as settled`);
+  if (!Array.isArray(contract.deferredDecisions)) {
+    fail("deferredDecisions must be an array");
+  }
+  if (!Array.isArray(contract.settledDecisions)) {
+    fail("settledDecisions must be an array");
+  }
+
+  const settled = new Set(contract.settledDecisions);
+  const unresolved = new Set(contract.unresolvedDecisions);
+  const deferred = new Set(contract.deferredDecisions);
+
+  const requiredSettled = [
+    "tertiary-text-action",
+    "modal-icon-only-close-optional",
+    "chip-clear-semantic-contract",
+    "loading-semantic-roles-only",
+    "empty-kit-deferred",
+    "error-kit-deferred-keep-validation-notification",
+    "required-marker-freeze",
+    "native-confirm-policy",
+    "body-scroll-lock-deferred",
+    "app-style-budget-hard-rule",
+  ];
+  for (const id of requiredSettled) {
+    if (!settled.has(id)) {
+      fail(`settledDecisions missing required Phase 2 id: ${id}`);
+    }
+  }
+
+  const forbiddenUnresolved = [
+    "tertiary-ghost-link-button-variant",
+    "icon-only-modal-close-component",
+  ];
+  for (const id of forbiddenUnresolved) {
+    if (unresolved.has(id)) {
+      fail(`unresolvedDecisions must not retain settled Phase 2 id: ${id}`);
+    }
+  }
+
+  for (const id of settled) {
+    if (unresolved.has(id)) {
+      fail(`Decision id listed as both settled and unresolved: ${id}`);
+    }
+  }
+
+  const requiredUnresolved = [
+    "dedicated-radio-chrome",
+    "landing-mobile-semantic-component-catalogs",
+    "permanent-required-field-marker-a-b-c",
+  ];
+  for (const id of requiredUnresolved) {
+    if (!unresolved.has(id)) {
+      fail(`unresolvedDecisions missing required open id: ${id}`);
+    }
+  }
+
+  const requiredDeferred = [
+    "full-loading-spinner-skeleton-kit",
+    "app-reusable-empty-state-kit",
+    "body-scroll-lock-implementation",
+    "chip-clear-consumer-implementation",
+    "tertiary-consumer-implementation",
+  ];
+  for (const id of requiredDeferred) {
+    if (!deferred.has(id)) {
+      fail(`deferredDecisions missing required id: ${id}`);
+    }
+  }
+
+  ok(
+    `Decision sets consistent (settled=${settled.size}, unresolved=${unresolved.size}, deferred=${deferred.size})`,
+  );
+
+  const loadingRoles = contract.loadingRoles || [];
+  if (!Array.isArray(loadingRoles) || loadingRoles.length < 6) {
+    fail("loadingRoles must list at least the six Phase 2 semantic loading roles");
+  }
+  ok(`Loading semantic roles declared (${loadingRoles.length})`);
+
+  const phase2ComponentIds = ["button-tertiary", "close-icon-modal", "chip-clear"];
+  for (const id of phase2ComponentIds) {
+    if (!ids.has(id)) {
+      fail(`components[] missing Phase 2 component id: ${id}`);
+    }
+  }
+  ok("Phase 2 component ids present (button-tertiary, close-icon-modal, chip-clear)");
+
+  if (!contract.budgetGuard || contract.budgetGuard.angularBudgetIncreaseAllowed !== false) {
+    fail("budgetGuard.angularBudgetIncreaseAllowed must be false");
+  }
+  ok("App style-budget guard recorded in manifest");
+
+  if (!doc.includes("Unresolved and deferred decisions")) {
+    fail("Canonical document missing Unresolved and deferred decisions section");
+  }
 
   console.log("UI contract verification passed.");
 }
