@@ -1,6 +1,6 @@
 {
   "schema": "verasaha-ui-component-contract-v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "canonicalDocument": "config/UI_STANDARDS_CONTRACT.md",
   "tokenSource": "config/design-tokens.json",
   "tokenContract": "config/TOKEN_CONTRACT.md",
@@ -14,6 +14,7 @@
     "Action ordering",
     "Close-action standard",
     "Form-control standard",
+    "Form-copy and placeholder standard",
     "Checkbox and filter-checkbox standard",
     "Modal / panel standard",
     "Notification standard",
@@ -51,7 +52,26 @@
     "Kapat": {
       "semantic": "close-secondary",
       "appClasses": ["admin-btn", "admin-btn--secondary"]
+    },
+    "Şirket veya müşteri adı": {
+      "semantic": "form-label-natural-turkish",
+      "role": "visible-label",
+      "appClasses": ["admin-label"]
+    },
+    "Örn. Nova Teknoloji": {
+      "semantic": "form-placeholder-example",
+      "role": "placeholder",
+      "appClasses": ["admin-input"]
     }
+  },
+  "formCopyStandard": {
+    "id": "form-copy-and-placeholder",
+    "documentSection": "Form-copy and placeholder standard",
+    "approvedLabelExample": "Şirket veya müşteri adı",
+    "approvedPlaceholderExample": "Örn. Nova Teknoloji",
+    "forbiddenVisibleLabelExample": "Şirket/müşteri adı",
+    "placeholderPreferenceOrder": ["realistic-example", "expected-format", "concise-action-guidance"],
+    "placeholderNeverReplacesLabel": true
   },
   "components": [
     {

@@ -117,6 +117,30 @@ function main() {
   }
   ok("Approved example labels present in canonical document");
 
+  const formCopy = contract.formCopyStandard;
+  if (!formCopy || typeof formCopy !== "object") {
+    fail("ui-component-contract.json must declare formCopyStandard");
+  }
+  if (formCopy.documentSection !== "Form-copy and placeholder standard") {
+    fail("formCopyStandard.documentSection must reference Form-copy and placeholder standard");
+  }
+  if (!formCopy.approvedLabelExample || !doc.includes(formCopy.approvedLabelExample)) {
+    fail("formCopyStandard.approvedLabelExample missing from canonical document");
+  }
+  if (!formCopy.approvedPlaceholderExample || !doc.includes(formCopy.approvedPlaceholderExample)) {
+    fail("formCopyStandard.approvedPlaceholderExample missing from canonical document");
+  }
+  if (!formCopy.forbiddenVisibleLabelExample) {
+    fail("formCopyStandard.forbiddenVisibleLabelExample is required");
+  }
+  if (formCopy.placeholderNeverReplacesLabel !== true) {
+    fail("formCopyStandard.placeholderNeverReplacesLabel must be true");
+  }
+  if (!Array.isArray(formCopy.placeholderPreferenceOrder) || formCopy.placeholderPreferenceOrder.length < 3) {
+    fail("formCopyStandard.placeholderPreferenceOrder must list at least three preference steps");
+  }
+  ok("Form-copy and placeholder standard recorded in manifest and document");
+
   if (!Array.isArray(contract.unresolvedDecisions)) {
     fail("unresolvedDecisions must be an array");
   }

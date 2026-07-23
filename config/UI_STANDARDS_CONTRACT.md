@@ -143,6 +143,104 @@ Feature-local CSS may own layout grids; must not recreate border, radius, focus 
 
 ---
 
+## 8b) Form-copy and placeholder standard
+
+Visible field labels, text-input placeholders, and textarea guidance follow one natural-Turkish copy contract. Brand owns principles; feature text owners own exact domain wording.
+
+### Visible label style
+
+Visible field labels must:
+
+* Use natural Turkish.
+* Use sentence case.
+* Be concise but unambiguous.
+* Name the information requested from the user.
+* Avoid internal property/model names.
+* Avoid unnecessary punctuation.
+* Avoid trailing colon characters.
+* Avoid abbreviations unless they are established user terminology.
+* Avoid slash-separated alternatives when natural wording is possible.
+
+Approved transformation:
+
+* `Şirket/müşteri adı` → `Şirket veya müşteri adı`
+
+Additional deterministic examples:
+
+* `Ad/Soyad` → `Ad ve soyad`
+* `Telefon/GSM` → use the real intended concept (`Telefon numarası` or `Cep telefonu numarası`); do not guess when ambiguous.
+* `Firma/Şirket` → `Firma veya şirket` only when both concepts genuinely apply.
+
+Do not blindly replace every slash. A slash may remain when it is an established notation, format, unit, path, date representation, or technical value rather than alternative visible nouns.
+
+### Placeholder role
+
+A placeholder:
+
+* Supplements the visible label.
+* Never replaces the label.
+* Must not be the only source of required instructions.
+* Must remain concise.
+* Must disappear safely when the user starts typing.
+* Must not contain validation errors.
+* Must not contain critical business rules that disappear while typing.
+* Must not repeat the label mechanically when a useful example or format can be provided.
+* Must not expose sensitive or real personal data.
+* Must not imply a default value that will be saved automatically.
+
+### Placeholder preference order
+
+1. **Realistic example**, when an example helps:
+   * `Örn. Nova Teknoloji`
+   * `Örn. toplantı sonrası takip notu`
+2. **Expected format**, when format is the main guidance:
+   * `Örn. ad@firma.com`
+   * `Örn. 05xx xxx xx xx`
+3. **Concise action guidance**, when neither an example nor format is appropriate:
+   * `Açıklamayı girin`
+   * `Düzenleme gerekçesini yazın`
+
+Do not add both a long help text and an identical placeholder.
+
+### Applicable controls
+
+The standard applies to editable:
+
+* `input[type="text"]`, `email`, `tel`, `url`, `search`
+* Text-like custom combobox/search inputs
+* `textarea`
+
+Password controls: retain or add a concise placeholder only when it improves the existing flow. Password policy must remain visible as help text and must not exist only in a placeholder.
+
+Do not force placeholders onto: hidden inputs, checkboxes, radios, file inputs, native date/time controls, selects, disabled fields, read-only display fields, fields where a placeholder would be misleading, or controls already containing a fixed formatted mask that provides sufficient guidance.
+
+Every omission from an otherwise applicable editable text field must have a clear reason.
+
+### Accessibility
+
+* Every control retains a visible associated label.
+* Placeholder is not an accessible-name substitute.
+* Existing `aria-describedby`, hint, and error relationships remain.
+* Required status remains in the label/control contract, not only placeholder text.
+* Placeholder changes must not alter validation timing or screen-reader error behavior.
+
+### Consumer ownership
+
+Brand owns: copy principles, placeholder principles, accessibility boundary, example/format/action hierarchy.
+
+Feature text owners own: actual domain terminology, exact labels, exact examples, exact placeholder text.
+
+Do not centralize every product string in Brand.
+
+Approved App example (company/customer name field):
+
+| Role | Copy |
+|------|------|
+| Visible label | `Şirket veya müşteri adı` |
+| Placeholder | `Örn. Nova Teknoloji` |
+
+---
+
 ## 9) Checkbox and filter-checkbox standard
 
 - Filter / ownership checkboxes: `.admin-filter-checkbox` (1.1rem), label association required, clickable target via label.
@@ -277,7 +375,7 @@ Agents must **stop and request a Brand-contract decision** rather than inventing
 | Field | Value |
 |-------|-------|
 | Contract id | `verasaha-ui-standards-v1` |
-| Version | `1.0.0` |
+| Version | `1.1.0` |
 | Owner repo | `verasaha-brand` |
 | Change process | PR or direct `main` per brand git policy; bump version on material semantic changes |
 | Validator | `npm run verify:ui-contract` |
