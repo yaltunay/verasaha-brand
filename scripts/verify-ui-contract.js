@@ -141,6 +141,75 @@ function main() {
   }
   ok("Form-copy and placeholder standard recorded in manifest and document");
 
+  const typography = contract.typographyStandard;
+  if (!typography || typeof typography !== "object") {
+    fail("ui-component-contract.json must declare typographyStandard");
+  }
+  if (typography.documentSection !== "Semantic Typography Roles") {
+    fail("typographyStandard.documentSection must reference Semantic Typography Roles");
+  }
+  if (!doc.includes("Semantic Typography Roles")) {
+    fail("Canonical document missing Semantic Typography Roles section");
+  }
+  const fieldLabel = typography.fieldLabel;
+  if (!fieldLabel || fieldLabel.roleId !== "field-label") {
+    fail("typographyStandard.fieldLabel.roleId must be field-label");
+  }
+  if (fieldLabel.fontSizeToken !== "--vs-sys-type-font-size-label-field") {
+    fail("field-label must reference --vs-sys-type-font-size-label-field");
+  }
+  if (fieldLabel.fontSizeRaw !== "13px") {
+    fail("field-label fontSizeRaw must be exactly 13px");
+  }
+  if (fieldLabel.colorToken !== "--vs-sys-color-on-surface-variant") {
+    fail("field-label colorToken must be --vs-sys-color-on-surface-variant");
+  }
+  if (fieldLabel.appClass !== "admin-label" || typography.canonicalAppFieldLabelClass !== "admin-label") {
+    fail("canonical App field-label class must be admin-label");
+  }
+  if (!css.includes(fieldLabel.fontSizeToken)) {
+    fail(`Generated CSS missing field-label size token: ${fieldLabel.fontSizeToken}`);
+  }
+  if (!css.includes(`${fieldLabel.fontSizeToken}: 13px`)) {
+    fail("Generated CSS must expose label-field size as exactly 13px");
+  }
+  if (css.includes("0.82rem")) {
+    fail("Generated Brand CSS must not introduce raw 0.82rem");
+  }
+  const tokenJson = fs.readFileSync(path.join(repoRoot, contract.tokenSource), "utf8");
+  const thirteenMatches = tokenJson.match(/"13px"/g) || [];
+  if (thirteenMatches.length !== 1) {
+    fail(`design-tokens.json must contain exactly one "13px" raw value (found ${thirteenMatches.length})`);
+  }
+  if (tokenJson.includes("0.82rem")) {
+    fail("design-tokens.json must not contain 0.82rem");
+  }
+  const roleIds = typography.requiredRoleIds || [];
+  if (!Array.isArray(roleIds) || roleIds.length < 18) {
+    fail("typographyStandard.requiredRoleIds must list all required typography roles");
+  }
+  const uniqueRoles = new Set(roleIds);
+  if (uniqueRoles.size !== roleIds.length) {
+    fail("typographyStandard.requiredRoleIds must be unique");
+  }
+  if (!uniqueRoles.has("field-label") || !uniqueRoles.has("inline-label")) {
+    fail("requiredRoleIds must include field-label and inline-label");
+  }
+  for (const roleId of roleIds) {
+    if (!doc.includes("`" + roleId + "`") && !doc.includes(`| \`${roleId}\``)) {
+      // Role matrix uses `role-id` in first column
+      if (!doc.includes(roleId)) {
+        fail(`Canonical document missing typography role: ${roleId}`);
+      }
+    }
+  }
+  for (const example of fieldLabel.approvedExamples || []) {
+    if (!doc.includes(example)) {
+      fail(`field-label approved example missing from document: ${example}`);
+    }
+  }
+  ok("Semantic typography roles and field-label 13px contract verified");
+
   if (!Array.isArray(contract.unresolvedDecisions)) {
     fail("unresolvedDecisions must be an array");
   }

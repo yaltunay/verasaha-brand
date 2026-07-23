@@ -109,6 +109,7 @@ abstract final class VeraSahaType {
   static const String fontSizeBodySmall = '12px';
   static const String fontSizeDisplaySmall = '36px';
   static const String fontSizeHeadlineMedium = '28px';
+  static const String fontSizeLabelField = '13px';
   static const String fontSizeLabelLarge = '14px';
   static const String fontSizeLabelMedium = '12px';
   static const String fontSizeLabelSmall = '11px';

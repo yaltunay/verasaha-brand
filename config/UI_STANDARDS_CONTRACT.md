@@ -240,6 +240,61 @@ Approved App example (company/customer name field):
 | Placeholder | `Örn. Nova Teknoloji` |
 
 ---
+## 8c) Semantic Typography Roles
+
+Visible text maps to a documented semantic typography role. Equivalent roles share one Brand contract; different roles may differ. HTML element names alone are not the design contract.
+
+### Role matrix
+
+| Role id | Purpose | Size token | Weight token | Color token | Line-height token | App owner |
+|---------|---------|------------|--------------|-------------|-------------------|-----------|
+| `page-title` | Primary page heading | `--vs-sys-type-font-size-title-large` | `--vs-sys-type-font-weight-semibold` | `--vs-sys-color-on-surface` | `--vs-sys-type-line-height-body-medium` | `.admin-page__title` |
+| `page-description` | Introductory page text | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-regular` | `--vs-sys-color-on-surface-variant` | `--vs-sys-type-line-height-body-medium` | `.admin-hint` / page intro |
+| `section-title` | Major content section | `--vs-sys-type-font-size-title-medium` | `--vs-sys-type-font-weight-semibold` | `--vs-sys-color-on-surface` | `--vs-sys-type-line-height-body-medium` | section heading classes |
+| `subsection-title` | Nested section | `--vs-sys-type-font-size-body-large` | `--vs-sys-type-font-weight-semibold` | `--vs-sys-color-on-surface` | `--vs-sys-type-line-height-body-medium` | subsection headings |
+| `modal-title` | Modal/panel heading | `--vs-sys-type-font-size-title-medium` | `--vs-sys-type-font-weight-semibold` | `--vs-sys-color-on-surface` | `--vs-sys-type-line-height-body-medium` | `.admin-modal__header` title |
+| `field-label` | Editable field / combobox label | `--vs-sys-type-font-size-label-field` | `--vs-sys-type-font-weight-regular` | `--vs-sys-color-on-surface-variant` | `--vs-sys-type-line-height-body-medium` | `.admin-label` |
+| `inline-label` | Checkbox / radio / compact toggle label | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-regular` | `--vs-sys-color-on-surface` | `--vs-sys-type-line-height-body-medium` | `.admin-label--inline` text |
+| `body` | Default readable content | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-regular` | `--vs-sys-color-on-surface` | `--vs-sys-type-line-height-body-medium` | body content |
+| `body-secondary` | Supporting / meta text | `--vs-sys-type-font-size-body-small` | `--vs-sys-type-font-weight-regular` | `--vs-sys-color-on-surface-variant` | `--vs-sys-type-line-height-body-medium` | meta / secondary |
+| `hint` | Non-critical input guidance | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-regular` | `--vs-sys-color-on-surface-variant` | `--vs-sys-type-line-height-body-medium` | `.admin-hint` |
+| `validation-error` | Field / form error | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-regular` | `--vs-sys-color-on-error-container` | `--vs-sys-type-line-height-body-medium` | `.admin-msg--error` |
+| `status` | Success / warning / info text | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-regular` | status on-container tokens | `--vs-sys-type-line-height-body-medium` | `.admin-msg--success` / `--warning` |
+| `table-heading` | Table / list column heading | `--vs-sys-type-font-size-label-medium` | `--vs-sys-type-font-weight-semibold` | `--vs-sys-color-on-surface` | `--vs-sys-type-line-height-body-medium` | `th` / list header |
+| `empty-title` | Empty-state title | `--vs-sys-type-font-size-title-medium` | `--vs-sys-type-font-weight-semibold` | `--vs-sys-color-on-surface` | `--vs-sys-type-line-height-body-medium` | empty title |
+| `empty-body` | Empty-state description | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-regular` | `--vs-sys-color-on-surface-variant` | `--vs-sys-type-line-height-body-medium` | empty body |
+| `action-text` | Button / action label | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-semibold` | via button chrome | `--vs-sys-type-line-height-body-medium` | `.admin-btn` |
+| `navigation-text` | Navigation / link label | `--vs-sys-type-font-size-body-medium` | `--vs-sys-type-font-weight-medium` | `--vs-sys-color-primary` | `--vs-sys-type-line-height-body-medium` | `.admin-link` / nav |
+| `badge-text` | Badge / chip text | `--vs-sys-type-font-size-label-medium` | `--vs-sys-type-font-weight-medium` | container on-* tokens | `--vs-sys-type-line-height-body-medium` | chip / badge |
+
+Font family for all roles: `--vs-sys-type-font-family` (or inherit from document root). Letter spacing: normal (no separate Brand letter-spacing token).
+
+### `field-label` approved decision
+
+Formalizes the user-approved Meeting company-filter label presentation and replaces feature-local approximate sizes (`0.82rem`).
+
+| Property | Contract |
+|----------|----------|
+| Role | `field-label` |
+| Raw size token | `sys.type.font-size-label-field` = `13px` → `--vs-sys-type-font-size-label-field` |
+| Weight | `--vs-sys-type-font-weight-regular` |
+| Color | `--vs-sys-color-on-surface-variant` |
+| Line height | `--vs-sys-type-line-height-body-medium` (sole existing type line-height token; reused for label roles) |
+| App class | `.admin-label` |
+| Approved examples | `Görüşülen firmalar`, `Şirket veya müşteri adı` |
+
+Do not use `field-label` for page/section/modal titles, table headings, buttons, empty states, or `inline-label` checkbox/radio text.
+
+### Feature-local boundary
+
+Feature CSS may own layout (display, grid, margin for spacing structure). Feature CSS must not declare reusable typography for a role that already exists here. Missing role → Brand decision first.
+
+### Accessibility
+
+Typography changes must preserve visible labels, `for`/`id`, heading hierarchy intent, modal titles, ARIA described-by/error relationships, and must not replace labels with placeholders.
+
+---
+
 
 ## 9) Checkbox and filter-checkbox standard
 
@@ -375,7 +430,7 @@ Agents must **stop and request a Brand-contract decision** rather than inventing
 | Field | Value |
 |-------|-------|
 | Contract id | `verasaha-ui-standards-v1` |
-| Version | `1.1.0` |
+| Version | `1.2.0` |
 | Owner repo | `verasaha-brand` |
 | Change process | PR or direct `main` per brand git policy; bump version on material semantic changes |
 | Validator | `npm run verify:ui-contract` |

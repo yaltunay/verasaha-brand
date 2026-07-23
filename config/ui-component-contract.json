@@ -1,6 +1,6 @@
 {
   "schema": "verasaha-ui-component-contract-v1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "canonicalDocument": "config/UI_STANDARDS_CONTRACT.md",
   "tokenSource": "config/design-tokens.json",
   "tokenContract": "config/TOKEN_CONTRACT.md",
@@ -15,6 +15,7 @@
     "Close-action standard",
     "Form-control standard",
     "Form-copy and placeholder standard",
+    "Semantic Typography Roles",
     "Checkbox and filter-checkbox standard",
     "Modal / panel standard",
     "Notification standard",
@@ -36,9 +37,13 @@
     "--vs-sys-color-success",
     "--vs-sys-color-warning",
     "--vs-sys-color-info",
+    "--vs-sys-color-on-surface-variant",
     "--vs-sys-shape-corner-medium",
     "--vs-sys-space-2",
-    "--vs-sys-space-4"
+    "--vs-sys-space-4",
+    "--vs-sys-type-font-size-label-field",
+    "--vs-sys-type-font-weight-regular",
+    "--vs-sys-type-line-height-body-medium"
   ],
   "approvedExamples": {
     "Düzenlemeyi iptal et": {
@@ -54,8 +59,13 @@
       "appClasses": ["admin-btn", "admin-btn--secondary"]
     },
     "Şirket veya müşteri adı": {
-      "semantic": "form-label-natural-turkish",
-      "role": "visible-label",
+      "semantic": "field-label",
+      "role": "field-label",
+      "appClasses": ["admin-label"]
+    },
+    "Görüşülen firmalar": {
+      "semantic": "field-label",
+      "role": "field-label",
       "appClasses": ["admin-label"]
     },
     "Örn. Nova Teknoloji": {
@@ -72,6 +82,42 @@
     "forbiddenVisibleLabelExample": "Şirket/müşteri adı",
     "placeholderPreferenceOrder": ["realistic-example", "expected-format", "concise-action-guidance"],
     "placeholderNeverReplacesLabel": true
+  },
+  "typographyStandard": {
+    "id": "semantic-typography-roles",
+    "documentSection": "Semantic Typography Roles",
+    "canonicalAppFieldLabelClass": "admin-label",
+    "fieldLabel": {
+      "roleId": "field-label",
+      "fontSizeToken": "--vs-sys-type-font-size-label-field",
+      "fontSizeRaw": "13px",
+      "fontWeightToken": "--vs-sys-type-font-weight-regular",
+      "colorToken": "--vs-sys-color-on-surface-variant",
+      "lineHeightToken": "--vs-sys-type-line-height-body-medium",
+      "appClass": "admin-label",
+      "approvedExamples": ["Görüşülen firmalar", "Şirket veya müşteri adı"],
+      "forbiddenRawSizes": ["0.82rem"]
+    },
+    "requiredRoleIds": [
+      "page-title",
+      "page-description",
+      "section-title",
+      "subsection-title",
+      "modal-title",
+      "field-label",
+      "inline-label",
+      "body",
+      "body-secondary",
+      "hint",
+      "validation-error",
+      "status",
+      "table-heading",
+      "empty-title",
+      "empty-body",
+      "action-text",
+      "navigation-text",
+      "badge-text"
+    ]
   },
   "components": [
     {
